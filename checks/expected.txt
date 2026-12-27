@@ -1,0 +1,33 @@
+804 projected inputs, 96480 prescribed targets, 20100 endpoint checks
+104976 nested group selections without compaction
+W=5416 gates=163 old_cube=128 holes=[0] u=3 phase=1 reduced_cube=64 old_ties=20 skips=1 padded_gates=34
+W=5416 gates=163 old_cube=256 holes=[2, 4] u=2 phase=1 reduced_cube=16 old_ties=6 skips=1 padded_gates=34
+REJECT wrong-order | AssertionError: incorrect one-pair word
+REJECT wrong-source | AssertionError: (2, 1, (0, 0), 2, 0)
+REJECT no-phase | AssertionError: no-phase: bits=(0, 0, 0, 0, 0, 0), xi=1, phase=1, old_score=0, new_score=0, got=1, IP=0
+REJECT omit-skip | AssertionError: omit-skip: bits=(0, 0, 0, 0, 0, 0), xi=1, phase=1, old_score=-15, new_score=14, got=1, IP=0
+REJECT tie | AssertionError: tie: bits=(0, 0, 0, 0, 0, 0), xi=1, phase=1, old_score=0, new_score=0, got=1, IP=0
+REJECT weak-hole | AssertionError: quarter boundary: holes=[2, 4], u=2, k=4
+two-tail inequalities 2100 endpoint derivative inequalities 1650
+H,closures,heavy,light 4 0 64 0
+H,closures,heavy,light 8 2 32 96
+H,closures,heavy,light 16 10 16 249
+H,closures,heavy,light 32 16 8 520
+H,closures,heavy,light 64 13 0 1082
+conditional mark tails 495
+variation intervals 972 one indispensable input 295
+Pr(V)=58326973/1073741824 endpoint_difference=58326973/1073741824 exclusive_control=71201/1310720 multi_moment=5292573/268435456
+eight optional fixings, (31) integrated RHS=5485085/134217728, (30) at 189 grid/fixing pairs
+d=3, rho=2/3, power=5/3, log=8, alternate_log=40/3
+d=4, rho=4/15, power=19/15, log=16/5, alternate_log=154/15
+d=5, rho=8/69, power=77/69, log=32/23, alternate_log=198/23
+129 indices of both recurrences and the C=61 rounding majorant checked
+d=3 IPS=7/6 ScaleShift=61/48 with_slicing=4/3 log=16/3 comparison=47/33 comparison_log=40/33 main=5/3 main_log=8
+d=4 IPS=17/16 ScaleShift=19/17 with_slicing=8/7 log=46/7 comparison=197/169 comparison_log=183/169 main=19/15 main_log=16/5
+d=5 IPS=41/40 ScaleShift=985/933 with_slicing=16/15 log=106/15 comparison=779/723 comparison_log=751/723 main=77/69 main_log=32/23
+98 depths, all identities and reciprocal inequalities checked
+dyadic cases 338 D<1 cases 262
+REJECT closed | AssertionError: one interval misses right endpoint
+REJECT one-mark | AssertionError: one-mark: product endpoints do not represent exclusive marks
+REJECT wrong-root | AssertionError: root at i=1, w=5/2, b=3/2, z=1/2
+REJECT lose-log | AssertionError: insufficient terminal slots

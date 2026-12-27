@@ -1,0 +1,23 @@
+{
+  "upload_type": "publication",
+  "publication_type": "report",
+  "version": "0.1.0",
+  "license": "cc-by-4.0",
+  "title": "Conditional wire lower bounds for S5 words, width-five paths and balanced formulas",
+  "creators": [
+    {
+      "name": "Moenius, Marlon",
+      "affiliation": "Stanford University"
+    }
+  ],
+  "description": "Conditional wire lower bounds for exact computation of S5 word products, width-five layered reachability and complete balanced formula evaluation by real threshold circuits. The deduction assumes Theorem 1.1 of note 000146, Inner Product Is Hard for Depth-Two Threshold Circuits. Includes the proof and finite checks.",
+  "keywords": [
+    "threshold circuits",
+    "wire complexity",
+    "inner product",
+    "permutation products",
+    "width-five reachability",
+    "balanced formula evaluation"
+  ],
+  "notes": "Preliminary technical report, version 0.1.0. 27 December 2026. SPDX identifiers are CC-BY-4.0 for the text and Apache-2.0 for checks/."
+}
