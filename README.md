@@ -1,6 +1,7 @@
 # Conditional wire lower bounds for $S_5$ words, width-five paths and balanced formulas
 
 [Preliminary report, version 0.2.0](report/report.pdf) · [LaTeX source](report/report.tex) · [Markdown proof](proofs/PROOF.md) · [Section 10](proofs/UNIFORM.md) · [Display crosswalk](proofs/CROSSWALK.md)
+
 Archived on Zenodo as version 0.2.0: [doi:10.5281/zenodo.25697166](https://doi.org/10.5281/zenodo.25697166).
 
 
