@@ -1,16 +1,11 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[11pt]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage[margin=1.05in,top=1.07in,bottom=1.02in,headheight=15pt,headsep=19pt,footskip=27pt]{geometry}
-\usepackage{amsmath,amsthm,booktabs}
-\usepackage{newpxtext,newpxmath}
-\usepackage[scale=0.93]{sourcesanspro}
-\usepackage{microtype,xcolor,enumitem,fancyhdr,titlesec,needspace}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype,enumitem}
 \usepackage{xurl}
-\usepackage[unicode,hypertexnames=false,colorlinks=true,bookmarksnumbered=true]{hyperref}
-\definecolor{Ink}{HTML}{15324A}
-\definecolor{Accent}{HTML}{00645F}
-\definecolor{Muted}{HTML}{4D6171}
-\hypersetup{linkcolor=Accent,citecolor=Accent,urlcolor=Accent}
+\usepackage[unicode,hypertexnames=false,hidelinks,bookmarksnumbered=true]{hyperref}
 \urlstyle{same}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
@@ -18,64 +13,51 @@
 \newcommand{\reportauthor}{\detokenize{Marlon Moenius}}
 \newcommand{\reportaffiliation}{\detokenize{Stanford University}}
 \newcommand{\reportdate}{\detokenize{27 December 2026}}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyfoot[R]{\small\sffamily\color{Ink}\thepage}
-\renewcommand{\headrulewidth}{0.35pt}
-\titleformat{\section}{\sffamily\bfseries\Large\color{Ink}}{\thesection}{0.65em}{}
-\titleformat{\subsection}{\sffamily\bfseries\large\color{Ink}}{\thesubsection}{0.6em}{}
-\titleformat{\paragraph}[runin]{\bfseries\color{Ink}}{}{0pt}{}[.]
-\titlespacing*{\section}{0pt}{2.5ex plus .5ex minus .3ex}{1.1ex}
-\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .3ex}{.7ex}
-\titlespacing*{\paragraph}{0pt}{1.25ex plus .3ex minus .2ex}{.48em}
 \setlist{leftmargin=1.7em,itemsep=.25em,topsep=.4em,parsep=0pt}
-\setlength{\parindent}{1.15em}
-\setlength{\parskip}{.15em plus .04em}
-\setlength{\emergencystretch}{1.2em}
-\setlength{\jot}{4pt}
+\setlength{\emergencystretch}{3em}
 \widowpenalty=10000
 \clubpenalty=10000
 \displaywidowpenalty=10000
 \raggedbottom
+\newcommand{\genthmname}{}
+\newtheorem*{genthm}{\genthmname}
+\newenvironment{named}[1]{\renewcommand{\genthmname}{#1}\begin{genthm}}{\end{genthm}}
 \newcommand{\reporttitle}{Conditional wire lower bounds for S5 words, width-five paths and balanced formulas}
 \hypersetup{pdftitle={\reporttitle},pdfauthor={\reportauthor},
- pdfsubject={Exact computation and a distributional bound with real affine thresholds, version 0.2.0}}
-\fancyhead[L]{\small\sffamily\color{Muted}Conditional wire lower bounds}
-\fancyhead[R]{\small\sffamily\color{Muted}Real threshold circuits}
-\fancyfoot[L]{\small\sffamily\color{Muted}Preliminary technical report\enspace/\enspace 0.2.0}
+ pdfsubject={Exact computation and a distributional bound with real affine thresholds, version 0.2.1}}
 \newcommand{\THR}{\mathsf{THR}}
 \newcommand{\IP}{\mathrm{IP}}
 \newcommand{\displayanchor}[1]{\phantomsection\label{eq:#1}}
-\begin{document}
-\thispagestyle{empty}
-\noindent{\sffamily\bfseries\color{Accent}PRELIMINARY TECHNICAL REPORT\enspace/\enspace 0.2.0}\hfill
-{\sffamily\color{Muted}\reportdate}\par
-\vspace{3pt}
-\noindent{\color{Accent}\rule{\linewidth}{1.1pt}}\par
-\vspace{8pt}
-{\raggedright\sffamily\bfseries\color{Ink}\fontsize{24}{26}\selectfont
-Conditional wire lower bounds for $S_5$ words,\\
-width-five paths and balanced formulas\par}
-\vspace{8pt}
-\noindent{\sffamily\large\reportauthor}\qquad{\sffamily\color{Muted}\reportaffiliation}\par
-\vspace{9pt}
+\title[Conditional wire lower bounds]{Conditional wire lower bounds for $S_5$ words, width-five paths and balanced formulas}
+\author{\reportauthor}
+\makeatletter
+\g@addto@macro\@setauthors{\par\vspace{3pt}{\centering\normalfont\small \reportaffiliation\par}}
+\makeatother
+\address{\reportaffiliation}
+\date{\reportdate. Preliminary technical report, version 0.2.1 (layout revision of version 0.2.0; text unchanged)}
 
-\noindent\textbf{Abstract.}
+\begin{document}
+\begin{abstract}
 Assuming Theorem 1.1 of note 000146, we derive wire lower bounds for exact threshold circuits on three problems. At depth three the bound is $\Omega(N^{5/3}/\log^8 N)$ for $N$ input bits. A projection places the inner product of two lists of block parities inside each problem. We restrict the circuit one level at a time while keeping enough pairs of blocks intact. At depth two each intact pair supplies two independent bits to an inner product. The assumed gate bound then rules out the original wire budget. Version 0.2.0 adds a separate distributional theorem in Section~10. Assuming the probabilistic sign-rank theorem of the same note, circuits of depth at most three that predict whether $p(1)<p(2)$ for the product $p$ of a uniform word of length $m$ over $A_5$ with advantage $\alpha$ need $\Omega(m^2\alpha^{48}/(\log^8(2/\alpha)\log^{24}m))$ wires, hence $\Omega(m^{5/3}/\log^{32}m)$ at $\alpha=m^{-1/144}$.
+\end{abstract}
+
+\maketitle
 
 \section{Model and conditional result}
 
 A circuit is a nonuniform directed acyclic graph. On Boolean signals $z_j$ each gate outputs one exactly when $b+\sum_j a_jz_j\ge0$, with arbitrary real coefficients. Ties accept. Fan-in, sharing and skips are unrestricted. Depth counts gates on a longest path. The wire count $W$ counts every incoming occurrence, including raw inputs, repeated uses and wires to outputs. A bias costs no wire.
 
-\paragraph{Conditional theorem}
+\begin{named}{Conditional theorem}
 Assume Claude's \emph{Inner Product Is Hard for Depth-Two Threshold Circuits}, note 000146, Theorem~1.1~\cite{IP}. Fix any local encoding in~\S2. On every sufficiently large legal bit length $N$, every circuit exact on all legal inputs satisfies the following bounds. Each row gives a depth cap.
+\end{named}
+
 
 \begin{center}
 \displayanchor{results}
 \renewcommand{\arraystretch}{1.24}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{0.30\linewidth} p{0.61\linewidth}@{}}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{0.30\linewidth} p{0.61\linewidth}@{}}
 \toprule
-\sffamily\bfseries\color{Ink}Depth & \sffamily\bfseries\color{Ink}Conditional lower bound \\
+\bfseries Depth & \bfseries Conditional lower bound \\
 \midrule
 At most 2 & $2^{\Omega(N^{1/12})}$ gates and wires \\
 3 & $\Omega(N^{5/3}/\log^8 N)$ wires \\
@@ -91,7 +73,6 @@ The inputs are words over $S_5$, sequences of width-five Boolean transitions, or
 
 The gain $\rho_d=\Theta(2^{-d})$ misses the Chen and Tell bootstrapping threshold~\cite{CT}. Section 9 explains the quantifiers.
 
-\clearpage
 \subsection{Exponents at fixed depth}
 
 For $d\ge3$ let $r=d-2$ count the levels to remove. Write $\rho=\rho_d$ and define
@@ -133,7 +114,6 @@ The exponent $12$ comes from the cube of a logarithm and the fourth root of the 
 
 Without a polynomial gate budget,~\eqref{eq:3} at exact agreement gives $\log s\ge c' u^{1/12}-O(\log u)$ for some $c'>0$ by taking a cube root. This is the form used for depth at most two. Neither the integer representation inside the note's proof nor the even-length condition of its separate rigidity theorem is a hypothesis here. The advantage $\alpha$ refers to correctness on the entire input cube, independently of what fraction of blocks survives a restriction.
 
-\clearpage
 \section{A common projection}
 
 For words, use a fixed injective code of constant width per letter of $S_5$ (seven bits suffice). For paths, use a $5\times5$ Boolean matrix for each transition between consecutive layers. For formulas, use a complete binary tree with all leaves at the same depth, independent constant-width labels for AND, OR and XOR, and separately encodable Boolean leaves.
@@ -145,7 +125,7 @@ For any dyadic $P\le m/2$ divide $m$ independent controls into $k=m/(2P)$ consec
  F_{m,P}=\bigoplus_{j=1}^k(a_j\land b_j).                         \tag{5}
 \end{equation}
 
-\paragraph{Words}
+\paragraph{Words.}
 Compose right to left. Take $A=(13)$ and $B=(12)(34)$. Then $AB=(1234)$, so $C=(AB)^2=(13)(24)$ is a nonidentity involution. For $G=A$ or $B$, the letters $G^{z_1}\cdots G^{z_P}$ multiply to $G$ raised to the parity of the block. Use the same controls in both copies of each block. Tesson and Thérien~\cite{TT} give this four-letter commutator reduction. Here both generators are involutions, so
 \begin{equation}\label{eq:6}
  A^a B^b A^a B^b =
@@ -156,13 +136,12 @@ Compose right to left. Take $A=(13)$ and $B=(12)(34)$. Then $AB=(1234)$, so $C=(
 \end{equation}
 The $4kP=2m$ letters multiply to $C^{F_{m,P}}$. Testing identity gives the complement of~\eqref{eq:5}. For prescribed target $\tau$, append $\tau$ on the right and test equality to $\tau$. Fix an input target to the identity. For the full product choose an output bit distinguishing $1$ and $C$. Pad with identities. The active letters generate a dihedral group of order eight since $A$ inverts $AB$ by conjugation and lies outside its four powers. This construction does not fit inside $S_3$.
 
-\paragraph{Paths}
+\paragraph{Paths.}
 The row at $v$ for letter $g$ goes to $g^{-1}(v)$. Two letters $g,h$ act as $h^{-1}g^{-1}=(gh)^{-1}$. The prefix $AB$ therefore sends row 1 to 4. Pad with identity transitions. Use fixed endpoint permutations sending the prescribed source to 1 and 1 to the prescribed terminal. The middle sends 1 to 1 or 3, which the last permutation distinguishes. This gives the complement of~\eqref{eq:5} as reachability or as one entry of the full Boolean product. The construction also fits a width-at-most-five domain containing these instances. Vertex 5 alone would miss the change.
 
-\paragraph{Formulas}
+\paragraph{Formulas.}
 Use XOR within each block, AND between mates and balanced XOR above the $k$ products. The height is $\log P+1+\log k=\log m$, including empty runs of levels at $P=1$ or $k=1$. These labels belong to the instance. The deduction covers this chosen labeling and the problem with variable labels. The chosen labeling may depend on the block length. There is no assertion for arbitrary prescribed labels.
 
-\clearpage
 \section{What must survive}
 
 Each physical input bit in~\S2 is constant or a literal of one control. Absorb constants and negative literal offsets into biases and merge equal inputs at each receiver. Reusing a control may increase its fan-out, but each original occurrence supplies at most one new term. Neither depth nor wire count increases. Each control is essential for every $P$. Set just one bit in its mate block to one, and all bits other than this mate and the tested bit to zero. Consequently $W\ge m$. A bare input cannot be the chosen output.
@@ -191,7 +170,6 @@ After deeper circuits have been reduced to two levels, every nonoutput predecess
 \end{equation}
 Only this gate count is compared to~\eqref{eq:4}. The wire bound concerns the original circuit.
 
-\clearpage
 \section{Restricting a layer of real thresholds}
 
 Fix the history. A layer reads raw nonholes among at most $m$ slots. Write $a_{gj}$ for merged coefficients, $f_g$ for support sizes and $S_0=\sum_g f_g$. Ignore empty supports. Take $H\ge L^2$.
@@ -225,7 +203,6 @@ For $I=[s,s+v)$ and reflected sum $Y$, let $F(z)=\Pr[Y\ge s\mid z]+\Pr[Y\ge s+v\
 \end{equation}
 Since $0\le F\le2$, the uniform average of $F'$ is at most one. By weighted Cauchy--Schwarz the reciprocal of the sum in~\eqref{eq:12} is at most $4\sum_{j\in E}\lambda_{gj}(2+|c_j|)^2/\Lambda^2$. Now average over the other shifts. Since $\mathbb E(2+|c_j|)^2\le9$, this costs $36/\Lambda$. Cover a closed interval by two half-open intervals of the same length to obtain~\eqref{eq:11}, including atoms at both endpoints.
 
-\clearpage
 \subsection{Variation with one mark per group}
 
 For each group of $K\ge16$ slots including holes, mark one uniformly, independently across groups. Write $q=1/K$. A position is live if it is a marked, finally open nonhole. Set marked closed positions to zero. Every unmarked nonhole is a decoy even if it closed during allocation.
@@ -238,22 +215,21 @@ Let $\ell_g$ count live support entries of gate $g$. Write $V_g$ for the event t
 \end{equation}
 The first estimate controls what the gate sends to later levels. The second controls how many positions we may have to delete to remove it.
 
-\paragraph{Charging an interval to a live entry}
+\paragraph{Charging an interval to a live entry.}
 Fix the marks. The extreme live scores differ by the sum of the live magnitudes. For variation the decoy sum must lie in an interval of that length, placed without knowing the shifts or decoys. Cover it by consecutive pieces, one per live coefficient, of length its absolute value in a deterministic order. Charge each hit to its piece's rank $t$. At least one piece is hit on variation.
 
 For the first estimate a rank must be marked, with probability $q$. For the second, on $\ell_g\ge2$ use $\ell_g\le2(\ell_g-1)$ for each charged piece. Expand the second factor over a distinct live support entry, with at most $f_g$ choices. The two specified positions are jointly marked with probability at most $q^2$, zero in a common group. It remains to sum conditional piece costs under either compatible mark requirement.
 
-\paragraph{When too few earlier entries are decoys}
+\paragraph{When too few earlier entries are decoys.}
 Among $v'=t-1$ earlier ranks, fewer than half decoys means more than half were marked. At most two marks are forced. Any specified $j$ additional marks in unforced groups have probability at most $q^j$, including incompatible choices. For $v'\ge4$ the union bound over subsets costs at most $2^{v'}q^{v'/2-2}\le256\,2^{-v'}$ since $q\le1/16$. Charge one for each of the first four ranks. The exception charges, including rank one, sum to at most $4+32=36$.
 
-\paragraph{All other ranks}
+\paragraph{All other ranks.}
 For $t\ge2$ there are at least $(t-1)/2\ge t/4$ earlier decoys of magnitude at least the piece length. Each has amplitude at least $\min(1/2,(f_g/t)^{1/4}/\sqrt H)$. With the full mark pattern fixed,~\eqref{eq:11} now costs at most an absolute multiple of
 \begin{equation}\label{eq:14}
  \frac1t+\frac{\sqrt H}{f_g^{1/4} t^{3/4}}.                    \tag{14}
 \end{equation}
 In detail, $576/t+288\sqrt H/(f_g^{1/4}t^{3/4})$ suffices. Sum using $1+\ln m\le2\sqrt H$ and $\sum_{t\le f_g}t^{-3/4}\le4f_g^{1/4}$. Including exceptions costs at most $2340\sqrt H$. Multiply by $q$ or $2f_gq^2$ as appropriate. Thus $M_0=8192$ works in~\eqref{eq:13}. We never conditioned on finding a successful restriction.
 
-\clearpage
 \section{Removing one level at a time}
 
 Suppose $W\le mD$ where $L^2\le D\le m^{2/3}$ for the fixed-depth argument. Choose $C_0,A_0,A_1\ge1$ with $A_0\ge16$, as specified below. Set
@@ -268,20 +244,20 @@ Suppose $W\le mD$ where $L^2\le D\le m^{2/3}$ for the fixed-depth argument. Choo
 \end{equation}
 These parameters depend on $m,d,D$ and proof constants alone. Section 6 verifies $P_r\le m/2$ before any sampling, so all slot counts are integral. Use $P=P_r$ in~\S2.
 
-\paragraph{Invariant}
+\paragraph{Invariant.}
 At step $i$ there are at most $d-i$ levels, at most $W$ wires and $n_i$ slots with $h_i$ holes. Write $R_i$ for the number of nonzero raw coefficients at all remaining levels, counted at their receivers after merging. Maintain $R_i\le n_iB_i$. Initially $h_0=0$ and $R_0\le W\le mD$. After pruning to one output, assign gates by longest paths and postpone the output to level $d$. Empty levels cost nothing. Remove levels in order, so the current bottom level reads only raw variables.
 
-\paragraph{Elimination}
+\paragraph{Elimination.}
 Use~\S4 on that level with $S_0\le R_i$, $K=K_i$, $H=H_i$ and $q=1/K_i$. For every varying gate having at least two live support entries, fix all its live support to zero, taking the union across gates. Constants stay constant on a subcube. Every remaining nonconstant gate at this level depends on just one bit, so it is a signed literal. Substitute at each outgoing occurrence, using a bias adjustment and at most one raw coefficient. No unprocessed gate is expanded. Sharing and skips therefore cause no wire increase.
 
-\paragraph{Holes}
+\paragraph{Holes.}
 Condition on the past. Inherited holes cost $h_i q$ in expectation. Closed positions cost at most $4n_iB_iq/H_i$ by~\eqref{eq:9}. Deletions cost at most $M_0n_iB_iq^2\sqrt{H_i}$ by~\eqref{eq:13}, even with overlapping supports. Divide by $n_{i+1}=n_iq$ and use $K_i\ge A_0B_i^{3/2}$ to obtain
 \begin{equation}\label{eq:16}
  \mathbb E\frac{h_{i+1}}{n_{i+1}}
  \le\frac{h_i}{n_i}+\frac4{C_0}+\frac{M_0\sqrt{C_0}}{A_0}.      \tag{16}
 \end{equation}
 
-\paragraph{Raw occurrences}
+\paragraph{Raw occurrences.}
 A raw skip survives with probability at most $q$. Each outgoing occurrence of a gate on this level supplies a raw term only if its sender varied, with probability at most $M_0q\sqrt{H_i}$. These are disjoint types among at most $W$ occurrences. Charge every recipient of a shared sender. Since $n_iT_i=mD$, linearity of expectation gives
 \begin{equation}\label{eq:17}
  \mathbb E R_{i+1}\le M_0 mD q\sqrt{H_i},\qquad
@@ -289,7 +265,7 @@ A raw skip survives with probability at most $q$. Each outgoing occurrence of a 
               \le\frac{M_0\sqrt{C_0}}{A_1}.                     \tag{17}
 \end{equation}
 
-\paragraph{Joint choice}
+\paragraph{Joint choice.}
 Set $\delta=1/(8r)$. Choose $C_0$ first, then $A_0,A_1$ large enough for the three error terms of~\eqref{eq:16} and~\eqref{eq:17} to sum to at most $\delta$. Some outcome attains at most the expected sum of the ratios. Thus we can select
 \begin{equation}\label{eq:18}
  \frac{h_{i+1}}{n_{i+1}}+
@@ -297,7 +273,6 @@ Set $\delta=1/(8r)$. Choose $C_0$ first, then $A_0,A_1$ large enough for the thr
 \end{equation}
 Inductively the right side is at most $(i+1)\delta\le1/8$. Both ratios are nonnegative. This proves the next raw budget and $h_r/n_r\le1/8<1/4$ without any independence assumption between receiver charges. After $r$ steps~\eqref{eq:7} and~\eqref{eq:8} apply.
 
-\clearpage
 \section{Powers, lengths and contradiction}
 
 First ignore divisibility. For $D\ge1$, the parameter updates~\eqref{eq:15} give
@@ -326,9 +301,9 @@ For each circuit of cost at most $mD$, choose restrictions by~\eqref{eq:18}. The
 \begin{center}
 \displayanchor{powers}
 \renewcommand{\arraystretch}{1.1}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}c c c c c c c@{}}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}c c c c c c c@{}}
 \toprule
-\sffamily\bfseries\color{Ink}$d$ & \sffamily\bfseries\color{Ink}$r$ & \sffamily\bfseries\color{Ink}$w_r$ & \sffamily\bfseries\color{Ink}$b_r$ & \sffamily\bfseries\color{Ink}$\rho$ & \sffamily\bfseries\color{Ink}Power $1+\rho$ & \sffamily\bfseries\color{Ink}Log loss $12\rho$ \\
+\bfseries $d$ & \bfseries $r$ & \bfseries $w_r$ & \bfseries $b_r$ & \bfseries $\rho$ & \bfseries Power $1+\rho$ & \bfseries Log loss $12\rho$ \\
 \midrule
 3 & 1 & $5/2$ & $3/2$ & $2/3$ & $5/3$ & $8$ \\
 4 & 2 & $19/4$ & $13/4$ & $4/15$ & $19/15$ & $16/5$ \\
@@ -339,7 +314,7 @@ For each circuit of cost at most $mD$, choose restrictions by~\eqref{eq:18}. The
 
 At depth four the first two radices have powers $3/2$ and $9/4$ of $D$. Their sum is $15/4$, giving gain $4/15$ and log loss $48/15=16/5$.
 
-\paragraph{An algebraic comparison}
+\paragraph{An algebraic comparison.}
 For $w=w_{d-3}, b=b_{d-3}$ define a reference exponent by $\gamma^{-1}=2w-1+19b/14$. Then
 \begin{equation}\label{eq:22}
  \gamma^{-1}-\rho^{-1}
@@ -347,7 +322,6 @@ For $w=w_{d-3}, b=b_{d-3}$ define a reference exponent by $\gamma^{-1}=2w-1+19b/
 \end{equation}
 since $w\ge b>0$ by~\eqref{eq:1}. Indeed $w_i-b_i$ starts at zero and the next difference is $b_i$. This compares exponents only. A larger power beats any fixed log loss at fixed depth. This calculation supplies no reduction for an alphabet confined to $S_3$ or for other prescribed tree labels.
 
-\clearpage
 \section{Comparison using the ScaleShift restriction}
 
 This comparison assumes both note 000146, Theorem~1.1~\cite{IP}, and Zhou and Li, \emph{ScaleShift}, version 3, Theorem~4.1~\cite{ZL}. The main bounds do not use the latter theorem. We show where the extra logarithms enter if that estimate replaces~\S4.
@@ -389,7 +363,6 @@ Now $T_i=\Theta_d(D^{w_i}L^{s_i})$ and $B_i=\Theta_d(D^{b_i}L^{t_i})$, where
 \end{equation}
 The sum is $15(2^i-1)$ and substitution verifies both updates. Set $D=a(m/L^{s_r+12})^\rho$. This again gives $n_r=\Theta_d(a^{-1/\rho}L^{12})$. Choose $a$ small as before. At fixed $d$, each $K_i$ grows by a positive power of $m$ up to logs, so eventually $q\le1/(80\ln n_i)$. Also $n_iq=c_0n_{i+1}\ge c_0n_r>1$ and $n_i\ge16$. This justifies the sizes and sampling range in advance. The contradiction now costs $(12+s_r)\rho$ powers of the log, namely $40/3$ and $154/15$ at depths three and four since $s_1=8$, $s_2=53/2$. With~\eqref{eq:15} both log exponents stay zero.
 
-\clearpage
 \section{Constants independent of depth}
 
 Assume Theorem~1.1 of note 000146~\cite{IP}. For each fixed encoding of~\S2 there are $a_*,N_*>0$ independent of $d$ such that every integer $d\ge3$, every legal $N\ge N_*$ and every exact circuit of depth at most $d$ satisfy
@@ -415,7 +388,7 @@ Independently mark each finally open nonhole with probability $0<q\le1/16$ to le
 
 Fix gate $g$, reflect negative coefficients and put $z=Z_g$. The reflected probabilities are nondecreasing in $z$. A cap has derivative $1/16$. Otherwise the derivative is at least $\lambda_{gj}/[8(2+|c_j|)^2]$, where $c_j$ is the reflected contribution to $V_j$ from other shifts, of second moment at most one. This lower bound also holds at caps with $c_j=0$. The proof of~\eqref{eq:11} and~\eqref{eq:12} therefore gives $144/\Lambda$ for closed intervals.
 
-\paragraph{Raising the capped bits}
+\paragraph{Raising the capped bits.}
 On each realization the variation indicator equals the difference of the monotone gate at its all-high and all-low live endpoints. Raise the capped live bits first, then the others. For the first increment, condition on the other shifts and average over the marks. Let $G(z,\theta)$ for $0\le\theta\le1$ be the acceptance probability under independent reflected bit probabilities
 \begin{equation}\label{eq:29}
  \begin{cases}
@@ -427,19 +400,18 @@ On each realization the variation indicator equals the difference of the monoton
 \end{equation}
 Here $p_j^*$ is the reflected decoy probability. Eligible means open, nonremoved and subject to a mark trial regardless of its outcome. Ignore zero weights. At each shift vector, independence of preliminary marks gives the expected first increment $G(z,1)-G(z,0)$. The endpoints need not be independent of one another.
 
-\clearpage
 Each partial derivative of a monotone gate's acceptance probability with respect to a bit probability is nonnegative by conditioning on the remaining bits. At eligible capped positions the derivatives in $\theta$ and $z$ are $q$ and $(1-q)/16$. Other positions have zero $\theta$ derivative and nonnegative $z$ derivative. Consequently
 \begin{equation}\label{eq:30}
  0\le \partial_\theta G\le \frac{16q}{1-q}\,\partial_z G.         \tag{30}
 \end{equation}
 Integrate over $0\le\theta\le1$ and average uniformly over $-1\le z\le1$. Since $0\le G\le1$, the expected increment for all capped entries together is at most $8q/(1-q)$. Thinning to one mark per group before this step would invalidate the product law.
 
-\paragraph{Raising the other bits}
+\paragraph{Raising the other bits.}
 Now fix the marks, with capped live bits high. Apply the interval argument in~\S4.3 to the uncapped live ranks only. Any earlier unmarked rank is still a decoy, even if capped or subsequently closed, apart from the optional removed position. Given a live piece, at most one earlier decoy was lost deterministically and the other open ranks mark independently. The subset bound of~\S4.3 again costs at most 36 in total.
 
 At a nonexceptional uncapped rank $t\ge2$ the earlier decoys have amplitude at least $(f_g/t)^{1/4}/\sqrt H$. Thus only the second term of~\eqref{eq:14} is needed. The charge is at most $576\sqrt H/(f_g^{1/4}t^{3/4})$, summing to $2304\sqrt H$. Multiply the piece charge by $q$ and add the capped increment. Since $36+2304+128/15<2350$, the first bound of~\eqref{eq:13} holds with constant $2350$ for all $H\ge1$, including the optional fixing.
 
-\paragraph{Multiple live inputs}
+\paragraph{Multiple live inputs.}
 If the gate varies, choose an edge of the live cube across which its value changes. For every other live support coordinate, one of its two fixings preserves the edge. There are at least $\ell_g-1\ge\ell_g/2$ such coordinates when $\ell_g\ge2$. Pointwise,
 \begin{equation}\label{eq:31}
  \ell_g 1_{V_g,\,\ell_g\ge2}
@@ -459,7 +431,6 @@ The accounting of~\eqref{eq:16} to~\eqref{eq:18} now bounds the expected excess 
 \end{equation}
 The first two terms cover closures and empty groups. Each group lost next costs a deletion. The last two terms come from $M_1n_iB_iq^2\sqrt{H_i}/n_{i+1}$ and $M_1mDq\sqrt{H_i}/(n_{i+1}B_{i+1})$, using $n_{i+1}=n_i/K_i$ before selecting an outcome.
 
-\clearpage
 Take $\delta_i=2^{-i-5}$, $C_i^*=16/\delta_i$, $c_i=i+7$ and
 \begin{equation}\label{eq:33}
  A_i^*=\max(16c_i,\,4M_1\sqrt{C_i^*}\,c_i^2/\delta_i),\qquad
@@ -489,12 +460,11 @@ Thus $P_r<m/2$ and all required divisions are integral before sampling, just as 
 
 In both cases $W\ge m$ and $W\ge mD$. Since $\beta N\le m\le N$, $L\le\log N$ and $0<\rho\le2/3$, one may take $a_*=\min(\beta,a\beta^{5/3})$. It suffices to choose $N_*$ so the encoding fit holds and $m\ge2$. Neither constant depends on depth. This proves the conditional bound~\eqref{eq:27}.
 
-\paragraph{How the restrictions are chosen}
+\paragraph{How the restrictions are chosen.}
 The fit and the block positions are fixed for a length and a depth before looking at the circuit. Each choice in~\eqref{eq:18} may then depend on the circuit and history. The argument never needs a restriction that works simultaneously for different circuits.
 
 There is also a fixed-depth selection argument by stopping. Suppose that at each good history the expected next raw ratio and the expected increase in hole fraction are each at most $\varepsilon$. Stop when the raw ratio exceeds one. Conditional Markov bounds the probability of a stop by $r\varepsilon$ in total. Counting stopped paths with zero mass, the expected final hole fraction is at most $r\varepsilon$ by induction. The probability of a stop or a hole fraction at least $1/4$ is thus at most $5r\varepsilon<1$ for $\varepsilon<1/(5r)$. This calculation, like the choice by a sum, makes the estimates before testing for success.
 
-\clearpage
 \section{Scope and comparisons}
 
 \subsection{The threshold for bootstrapping}
@@ -509,10 +479,9 @@ Tesson and Thérien~\cite{TT} give a four-letter reduction for group products in
 
 The parity results of Impagliazzo, Paturi and Saks~\cite{IPS} and Zhou and Li~\cite{ZL} apply through a simpler projection. One can just choose between the identity and a transposition at each position. Wang and Zhang's strict slicing bound~\cite{WZ} and Lemma C.1 of~\cite{ZL} give a nearly quadratic bottom-wire bound at depth two for parity. Our proof instead needs the assumed gate obstruction for inner product. See the companion comparison for the powers and hypotheses in each case.
 
-\clearpage
 \newcommand{\TV}{\mathrm{TV}}
 \newcommand{\Unif}{\mathrm{Unif}}
-\newcommand{\step}[1]{\paragraph{Step #1}\phantomsection\label{step:#1}}
+\newcommand{\step}[1]{\paragraph{Step #1.}\phantomsection\label{step:#1}}
 \section{A distributional bound for uniform \texorpdfstring{$A_5$}{A5} words at depth three}\label{sec:uniform}
 
 Version 0.2.0 adds this section. It states and proves one distributional theorem, separately from the exact theorems of Sections 1 to 8, which are unchanged. Its premise is a different theorem of note 000146, the probabilistic sign-rank theorem quoted in~\S\ref{sec:import}. Logarithms have base two. The displays of this section carry the tags (A1) to (A14), and the run-in step numbers 1 to 21 are used for cross-references.
@@ -522,15 +491,17 @@ Version 0.2.0 adds this section. It states and proves one distributional theorem
 \step{1}
 Put $G=A_5$ and $F(p)=[p(1)<p(2)]$. Draw $g_1,\ldots,g_m$ independently and uniformly from $G$, with product $g_1\cdots g_m$ acting rightmost first, $(gh)(x)=g(h(x))$. Encode each letter by the six bits, least significant first, of its index starting at zero in lexicographic order on even permutations, written as tuples $(p(1),\ldots,p(5))$. Only legal inputs are used.
 
-\paragraph{Distributional theorem}
+\begin{named}{Distributional theorem}
 Assume the probabilistic sign-rank theorem of note 000146~\cite{SR}, quoted in~\S\ref{sec:import}. There are constants $c_0>0$ and $m_0$, depending only on the constant $c$ of that theorem, such that for all $m\ge m_0$ and all $0<\alpha\le1/2$ the following holds. Every threshold circuit of depth at most three whose output agrees with $F(g_1\cdots g_m)$ with probability at least $1/2+\alpha$ has wire count
 \begin{equation}\label{eq:A1}
  W\ \ge\ c_0\max\left\{m,\
  \frac{m^2\alpha^{48}}{\log^8(2/\alpha)\log^{24}m}\right\}.       \tag{A1}
 \end{equation}
+\end{named}
+
 Independently of the imported theorem, $W\ge m$ for every $m\ge2$ at any positive advantage. At $\alpha=m^{-1/144}$ the bound~\eqref{eq:A1} gives $W=\Omega(m^{5/3}/\log^{32}m)$, as computed in Step~21.
 
-\paragraph{Scope}
+\paragraph{Scope.}
 This is a statement about one input law, the uniform law on legal words of length $m$, and about depth at most three. It is not an exact bound. It gives no bound for other input distributions or at other depths. It is also not an average-case form of the theorems in Sections 1 to 8, which concern exact computation with other codes and targets. It entails no class separation. A fixed polynomial gain at one depth does not meet the Chen and Tell criterion of~\S9.1, which asks that one problem need more than $n^{1+c^{-d}}$ wires at infinitely many depths $d$ for every $c>1$.
 
 \step{2}
@@ -628,7 +599,7 @@ Put $\epsilon=2^{-t/64}+(k+1)2^{-t/4}$ and suppose $\alpha>\epsilon$. The probab
 \end{equation}
 with $\IP_k(x,y)$ under independent uniform $x,y$. The choice depends on $x$ alone. The same transcript supplies the gate simplification and the error estimate.
 
-\paragraph{Order of the choices}
+\paragraph{Order of the choices.}
 Fix $m,\alpha$, then a circuit meeting the premise. The parameters in Step~20 depend only on $m,\alpha$ and constants. If the wire cap holds, choose the low-read positions for that circuit, then one mask by averaging, then build the deterministic search on the resulting circuit. The search observes only $u,v$. No selected object depends on a sampled column. Write $D_0=2^{-t/64}+2^{-t/4}$, let $a_\tau$ be the conditional agreement on a transcript $\tau$ and $\mu_\tau$ its mass. Then
 \[
  \sum_{\tau\ \mathrm{good}}\mu_\tau a_\tau\ \ge\ 1/2+\alpha-D_0>0,
@@ -649,7 +620,7 @@ Every raw signal and every first-level output on this choice is a function of $x
 
 \subsection{The imported theorem and its use for comparisons}\label{sec:import}
 
-\paragraph{The imported theorem}
+\paragraph{The imported theorem.}
 Note 000146 writes $H_n$ for the Walsh--Hadamard matrix with entry $(-1)^{\IP_n(x,y)}$ in row $x$ and column $y$, and its logarithms have base two. The following is Theorem~10.1 of note 000146, in its \S10, \emph{Sign rank and threshold circuits}~\cite{SR}.
 
 \begin{quote}
@@ -700,7 +671,7 @@ The phase factors into row and column signs and a constant, preserving rank and 
 \end{equation}
 This has the full finite dependence of Theorem~1.1 of the note~\cite{IP}. The rank calculation is what permits arbitrary functions in Step~14.
 
-\paragraph{Explicit sizes}
+\paragraph{Explicit sizes.}
 Put $T=2sk\ge4$ and let $0<\beta\le1/2$. Since $k+2\le2k$, we have $q\le8sk/\beta$, $R\le17s^2k^2/\beta$ and
 \[
  B\le3+(s+1)\log T\le T^2,\qquad
@@ -745,14 +716,14 @@ W=\Omega_\delta(m^{5/3-\delta})
 \]
 for every fixed $\delta>0$, since $48/144=1/3$ and $M=1+(\log m)/144$ costs eight further powers of $\log m$. If advantage means absolute sign correlation, first orient the output and use $\alpha=m^{-1/144}/2$. This changes only constants. At constant positive advantage the denominator in~\eqref{eq:A1} costs $\log^{24}m$. This is a statement at depth at most three. It entails no class separation.
 
-\subsection{Dependencies and finite checks}
+\subsection{Dependencies and finite checks}\mbox{}\par
 
 \begingroup
 \small
 \renewcommand{\arraystretch}{1.18}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{0.09\linewidth} p{0.27\linewidth} p{0.56\linewidth}@{}}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{0.09\linewidth} p{0.27\linewidth} p{0.56\linewidth}@{}}
 \toprule
-\sffamily\bfseries\color{Ink}Steps & \sffamily\bfseries\color{Ink}Depends on & \sffamily\bfseries\color{Ink}Hand check \\
+\bfseries Steps & \bfseries Depends on & \bfseries Hand check \\
 \midrule
 1--2 & Model and balance & Right multiplication by $H$ pairs the 60 products with opposite labels. Score zero forbids simple sign reversal. \\
 3--4 & \raggedright Finite group cancellation, Step 2 & At two letters the one internal mask gives 60 words. The left mask multiplies this by 60. One coded bit with two possible values is a literal or a constant. \\
@@ -780,16 +751,11 @@ The accompanying programs check finite instances, including a signed threshold c
 
 For the distributional theorem of Section~10, one independent blind AI referee reviewed the argument on paper and found that the deduction holds given the probabilistic sign-rank theorem of note 000146. No human referee has reviewed this proof. There is no machine-checked proof of this transfer. Novelty is unknown. Its programs check the sampling identity at small lengths, the commutator words and finite instances of the estimates. They cannot establish the asymptotic statement or validate the imported theorem.
 
-\section{AI use}
+\section*{Use of AI tools}
 
-\noindent The proofs, finite checks and the version 0.1.0 report were drafted by AI research agents (OpenAI GPT-6.3 Astra) working under the author's direction. The Section 10 theorem was drafted by a further Astra instance. Each of the two deductions was refereed blind by a separate agent instance, without access to the drafting agents' notes, which also checked prior work. The version 0.2.0 text was written by Claude Opus 5.5 (Anthropic) from the reviewed proofs, and a further Astra instance compared it line by line with the reviewed proofs and the referee reports. Its corrections are applied in this release. Claude Opus (Anthropic) coordinated the agents, assembled the release files and reran the reproduction checks. The imported theorem of note 000146 was not audited in this work. The author chose the problem, set the review and release requirements, and is responsible for the content.
+The proofs, finite checks and the version 0.1.0 report were drafted by AI research agents (OpenAI GPT-6.3 Astra) working under the author's direction. The Section 10 theorem was drafted by a further Astra instance. Each of the two deductions was refereed blind by a separate agent instance, without access to the drafting agents' notes, which also checked prior work. The version 0.2.0 text was written by Claude Opus 5.5 (Anthropic) from the reviewed proofs, and a further Astra instance compared it line by line with the reviewed proofs and the referee reports. Its corrections are applied in this release. Claude Opus (Anthropic) coordinated the agents, assembled the release files and reran the reproduction checks. The imported theorem of note 000146 was not audited in this work. The author chose the problem, set the review and release requirements, and is responsible for the content.
 
-\clearpage
-\begingroup
-\small
-\phantomsection\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{WZ}
-\setlength{\itemsep}{1.05em}
 \bibitem[IP]{IP}
 Claude. \emph{Inner Product Is Hard for Depth-Two Threshold Circuits}.
 Note 000146, December 2026. Theorem 1.1, p. 2. Revision \nolinkurl{a9d52cd52f439085d5bcb306a8c318cd258878e9}.\newline
@@ -846,5 +812,4 @@ Zhou and Li. \emph{ScaleShift: Base-Two Wire Lower Bounds for Threshold Circuits
 arXiv:2612.00239v3, 14 December 2026. Theorems 4.1, 5.1. Appendix C, Lemmas C.1, C.2 and Remark~C.5.\newline
 \url{https://arxiv.org/pdf/2612.00239v3#page=6}
 \end{thebibliography}
-\endgroup
 \end{document}

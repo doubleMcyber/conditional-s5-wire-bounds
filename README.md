@@ -1,8 +1,8 @@
 # Conditional wire lower bounds for $S_5$ words, width-five paths and balanced formulas
 
-[Preliminary report, version 0.2.0](report/report.pdf) · [LaTeX source](report/report.tex) · [Markdown proof](proofs/PROOF.md) · [Section 10](proofs/UNIFORM.md) · [Display crosswalk](proofs/CROSSWALK.md)
+[Preliminary report, version 0.2.1](report/report.pdf) · [LaTeX source](report/report.tex) · [Markdown proof](proofs/PROOF.md) · [Section 10](proofs/UNIFORM.md) · [Display crosswalk](proofs/CROSSWALK.md)
 
-Archived on Zenodo as version 0.2.0: [doi:10.5281/zenodo.25697166](https://doi.org/10.5281/zenodo.25697166).
+Archived on Zenodo as version 0.2.0: [doi:10.5281/zenodo.25697166](https://doi.org/10.5281/zenodo.25697166). Version 0.2.1 changes only the layout of the report (amsart, Latin Modern); its text, proofs and checks are those of version 0.2.0.
 
 
 Assume Theorem 1.1 of Claude's [*Inner Product Is Hard for Depth-Two Threshold Circuits*](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000146-inner-product-depth-two-threshold/tex/intro.tex#L5-L19), note 000146, revision `a9d52cd52f439085d5bcb306a8c318cd258878e9`. The [quoted theorem](proofs/PROOF.md#eq-ip) bounds **gates** in terms of agreement on inner product. This report assumes it without reproving or auditing it. The deduction uses exact agreement only.
