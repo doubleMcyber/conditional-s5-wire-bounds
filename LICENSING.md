@@ -4,4 +4,4 @@ The report, proof, crosswalk and other text outside `checks/` use [Creative Comm
 
 The [checks directory](checks/README.md) uses the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0) (SPDX `Apache-2.0`). The repository root will carry this license in `LICENSE`.
 
-These terms cover the authors' contributions. The quotation from note 000146 in §1.2 is attributed to its source. Cited material retains its original terms.
+These terms cover the authors' contributions. The quotations from note 000146 in §1.2 and §10.6 are attributed to its source. Cited material retains its original terms.

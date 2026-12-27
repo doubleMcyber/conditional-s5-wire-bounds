@@ -12,6 +12,8 @@ import sys
 suites = {
     "replay.py": ("wrong-order", "wrong-source", "no-phase", "omit-skip", "tie", "weak-hole"),
     "lemmas.py": ("closed", "one-mark", "wrong-root", "lose-log"),
+    "words.py": ("false-uniform", "wrong-inverse", "one-letter"),
+    "signrank.py": ("drop-cross", "drop-equal"),
 }
 observed = []
 for program, controls in suites.items():

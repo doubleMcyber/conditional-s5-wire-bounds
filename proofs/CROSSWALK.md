@@ -65,3 +65,60 @@ Page numbers refer to the accompanying PDF. The paired line ranges refer to [PRO
 - P 341–364, V 72. The dependency table is expanded here. The proof places the optional stopped-history argument after the uniform calculation and states the sufficient condition $\varepsilon<1/(5r)$ explicitly.
 - The [prior-work comparison](../PRIORART.md) adapts the referee's `PRIORART.md` lines 5–55 and 68–83. Its rate table uses lines 9–17 and 57–66, identifying the algebraic reference row by (22). The discussion of the separation criterion uses lines 68–79. These comparisons are independent of the proof of (27).
 - The [finite checks](../checks/README.md) include the examples from V 108–125. The worked circuit, the two mark laws and the rejected cases have no role as asymptotic premises.
+
+<a id="version-020-section-10"></a>
+
+## Version 0.2.0, Section 10
+
+Version 0.2.0 adds the distributional theorem of [Section 10](UNIFORM.md). The entries above are unchanged and refer to Sections 1 to 9. Section 10 renumbers the reviewed displays (1) to (14) as (A1) to (A14), so that its tags cannot be confused with those of the exact theorems. Apart from the tags, the fourteen tagged formula bodies are unchanged. The added displays are the quotation of the imported theorem, three displays of the referee's conditioning audit, and five displays of the referee's explicit sizes and uniform cutoff.
+
+### Source key for Section 10
+
+- P2 denotes the 359-line reviewed `PROOF.md` of the distributional theorem, SHA-256 `b9ad230dae63361a5b374049c418efbe91e534c357913ebaa940b173e957fc1d`.
+- V2 denotes the independent referee's `VERDICT.md` for that proof, SHA-256 `a8be8bcc6963ae32cff93d4ca97bea35d9e94ec916428dd9f7f308f796ae6345`.
+- R2 denotes the referee's `RESULT.md`, SHA-256 `6bcbc5071803c14f887f45538b6ad707a2e8e4b3af0bf10bb12148bcc17f9348`.
+- N2 denotes [note 000146, threshold.tex lines 5 to 10](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000146-inner-product-depth-two-threshold/tex/threshold.tex#L5-L10), label `inner-product-depth-two-threshold:thm:sign`, revision `a9d52cd52f439085d5bcb306a8c318cd258878e9`. It is Theorem 10.1 of the note.
+
+### Display locations and changes
+
+Page numbers refer to the accompanying PDF. The paired line ranges refer to [UNIFORM.md](UNIFORM.md) and [report.tex](../report/report.tex), in that order, from the opening to the closing delimiter. P2 and V2 give the source lines. In V2 the step ledger row for step $n$ is line $14+n$.
+
+| Item | Page | UNIFORM / TeX lines | P2 lines | V2 lines | Dependency or change |
+|---|---:|---|---|---|---|
+| [(A1)](UNIFORM.md#eq-A1) | 14 | 17–21 / 527–530 | 25–28, tag (1) | 7, 15 | Body unchanged. P2 says $c_0$ is absolute. Here $c_0$ and $m_0$ depend only on the constant $c$ of the imported theorem, which V2 line 15 states. The remark on $\eta(\delta)$ (P2 29) is dropped, since V2 line 15 reads it only as the corollary of Step 21. The linear term is stated for $m\ge2$ (V2 7). |
+| [Step 2](UNIFORM.md#step-2), case $m=1$ | 14 | 31 / 539 | 32–43 | 7, 16, 63 | Added paragraph. The ranks and the count 34/60 are those of V2 line 63. |
+| [(A2)](UNIFORM.md#eq-A2) | 15 | 41–44 / 545–547 | 49–51, tag (2) | 17 | Unchanged. |
+| [(A3)](UNIFORM.md#eq-A3) | 15 | 50–53 / 549–551 | 56–58, tag (3) | 17 | Unchanged. |
+| [Step 4](UNIFORM.md#step-4) | 15 | 59 / 555 | 61–70 | 18 | The phase assumes an unmasked product $H^z$. As V2 explains, at a receiver each input bit with values $b_0,b_1$ becomes $b_0+(b_1-b_0)w$. |
+| [(A4)](UNIFORM.md#eq-A4) | 15 | 69–72 / 561–563 | 77–79, tag (4) | 19 | Unchanged. |
+| [(A5)](UNIFORM.md#eq-A5) | 15 | 82–86 / 568–571 | 89–92, tag (5) | 20 | Unchanged. |
+| [Step 8](UNIFORM.md#step-8), bottom gate | 16 | 100–102 / 581–583 | 118–120 | 22 | Unchanged, untagged. |
+| [(A6)](UNIFORM.md#eq-A6) | 16 | 108–111 / 585–587 | 127–129, tag (6) | 22 | Unchanged. |
+| [(A7)](UNIFORM.md#eq-A7) | 16 | 128–131 / 600–602 | 158–160, tag (7) | 24 | Unchanged. |
+| [(A8)](UNIFORM.md#eq-A8) | 17 | 143–147 / 609–612 | 178–181, tag (8) | 25 | Unchanged. |
+| [(A9)](UNIFORM.md#eq-A9) | 17 | 157–162 / 617–621 | 187–191, tag (9) | 26 | Unchanged. |
+| [(A10)](UNIFORM.md#eq-A10) | 17 | 172–175 / 626–628 | 208–210, tag (10) | 27 | Unchanged. |
+| Order of the choices, first display | 17 | 181–183 / 633–635 | none | 39–44 | Added from the referee's conditioning audit. The referee's $D$ is written $D_0$, since $D$ is the involution of Step 5, and "leaf" is written "transcript". |
+| Order of the choices, second display | 17 | 187–190 / 637–640 | none | 45–49 | Added from the audit. Unchanged apart from the macro for $\mathrm{IP}$. |
+| Order of the choices, third display | 17 | 194–196 / 642–644 | none | 50–55 | Added from the audit. Unchanged apart from macros. |
+| [Imported theorem](UNIFORM.md#eq-sr) | 18 | 212–216 / 655–661 | 230–237 | 29, 67–70 | Added verbatim quotation of N2. P2 line 230 cites `Statements.lean` lines 106 to 115 at the pinned revision. At that revision the Lean statement is at lines 120 to 130. The citation here is the TeX statement N2, which V2 line 67 checked. |
+| [(A11)](UNIFORM.md#eq-A11) | 18 | 226–229 / 667–670 | 238–241, tag (11) | 29, 67–70 | Body unchanged. The text now says the display is the quoted theorem with $n=k$ and integral $R$, and that $B$ here is not the three-cycle of Step 5. |
+| [Step 17](UNIFORM.md#step-17), integer weights | 19 | 241–243 / 678–680 | 264–266 | 31 | Unchanged. |
+| Step 17, $R$ and $B$ | 19 | 249–252 / 684–687 | 280–283 | 31 | Unchanged. |
+| [(A12)](UNIFORM.md#eq-A12) | 19 | 262–266 / 692–695 | 289–292, tag (12) | 32 | Unchanged. |
+| [(A13)](UNIFORM.md#eq-A13) | 19 | 272–276 / 697–700 | 299–302, tag (13) | 32, 71, 78 | Unchanged. The inline link to Theorem 1.1 of the note is the reference [IP]. |
+| Explicit sizes | 19 | 282–285 / 705–708 | none | 73–78 | Added from V2. The paragraph also records $C=16/c$ (V2 78). |
+| [(A14)](UNIFORM.md#eq-A14) | 19 | 297–300 / 715–717 | 314–316, tag (14) | 33, 89 | Body unchanged. "$C_1$ absolute" (P2 317) is written "$C_1$ depending only on $c$". |
+| Step 19, logarithms | 19 | 304–307 / 719–722 | none | 84–89 | Added from V2. The product $16\cdot64\cdot\tfrac32\cdot25\cdot7=268800$ is spelled out from $C=16/c$ and the four bounds of the display. |
+| [Step 20](UNIFORM.md#step-20), cutoff | 20 | 315–317 / 727–729 | 320–329 | 34, 89–92 | Added from V2 with $D_*=K+2$. P2 asks only for sufficiently large $m$. |
+| Step 20, choice of $k$ | 20 | 321–323 / 731–733 | 320–329 | 93–96 | Added from V2. |
+| Step 20, error | 20 | 327–329 / 735–737 | 320–329 | 97–101 | Added from V2. The constant $c_0=1/(25600D_*^2)$ is from V2 line 101. |
+| [Step 21](UNIFORM.md#step-21) | 20 | 337–340 / 742–745 | 332–335 | 35 | Unchanged. The text adds that $\alpha\le1/2$ once $m\ge2^{144}$ and that $M$ costs eight powers of $\log m$, from V2 line 35. |
+
+### Between displays in Section 10
+
+- P2 1–14 is the private framing of the draft. It is replaced by the opening paragraph of Section 10 and the scope paragraph after the theorem, which keep the distributional statement separate from the exact theorems.
+- The step texts follow P2 18–340 in order, with the run-in step numbers 1 to 21 kept. References to "the note's §10.3 reduction" and to Alman and Williams use the reference list. The Alman and Williams link cites arXiv version 2.
+- The [dependency table](UNIFORM.md#108-dependencies-and-finite-checks) (p. 21, UNIFORM.md 346–358, report.tex 753–769) is P2 342–356 with "External matrix theorem" written "Imported theorem". P2 358–359 point to the draft's own check files and are replaced by a sentence on the programs in [checks](../checks/README.md#uniform-a5-words).
+- V2 57–61 lists three finite adversaries and R2 summarizes the referee's replay. They are not premises of (A1) and are not reproduced. The two added programs use only the Python standard library.
+- README.md 67–69 restates (A1). PRIORART.md 111–113 gives the comparison in the referee's prior-work discussion, lines 35–39.

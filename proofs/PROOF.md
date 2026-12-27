@@ -1,6 +1,6 @@
 # Conditional wire lower bounds for $S_5$ words, width-five paths and balanced formulas
 
-Preliminary technical report, version 0.1.0. [PDF](../report/report.pdf) · [Source](../report/report.tex) · [Display crosswalk](CROSSWALK.md) · [Prior work](../PRIORART.md)
+Preliminary technical report, version 0.2.0. [PDF](../report/report.pdf) · [Source](../report/report.tex) · [Display crosswalk](CROSSWALK.md) · [Prior work](../PRIORART.md) · [Section 10](UNIFORM.md)
 
 Assuming Theorem 1.1 of note 000146, we derive wire lower bounds for exact threshold circuits on three problems. At depth three the bound is $\Omega(N^{5/3}/\log^8 N)$ for $N$ input bits. A projection places the inner product of two lists of block parities inside each problem. We restrict the circuit one level at a time while keeping enough pairs of blocks intact. At depth two each intact pair supplies two independent bits to an inner product. The assumed gate bound then rules out the original wire budget.
 
@@ -550,22 +550,31 @@ Tesson and Thérien [TT](https://www.uni-ulm.de/fileadmin/website_uni_ulm/iui.in
 
 The parity results of Impagliazzo, Paturi and Saks [IPS](https://cseweb.ucsd.edu/~paturi/myPapers/pubs/ImpagliazzoPaturiSaks_1997_siamjc.pdf#page=11) and Zhou and Li [ZL](https://arxiv.org/pdf/2612.00239v3#page=7) apply through a simpler projection. One can just choose between the identity and a transposition at each position. Wang and Zhang's strict slicing bound [WZ](https://arxiv.org/pdf/2612.20555v1#page=2) and Lemma C.1 of [ZL](https://arxiv.org/pdf/2612.00239v3#page=19) give a nearly quadratic bottom-wire bound at depth two for parity. Our proof instead needs the assumed gate obstruction for inner product. See the companion comparison for the powers and hypotheses in each case.
 
-## 10. Verification status
+## 10. A distributional bound for uniform $A_5$ words at depth three
+
+Version 0.2.0 adds a separate distributional theorem for uniform words over $A_5$ at depth at most three. Its statement and full proof are in [UNIFORM.md](UNIFORM.md) and Section 10 of the [PDF](../report/report.pdf). It assumes Theorem 10.1 of note 000146. It is not an exact bound, it concerns only the uniform distribution and depth at most three, and it entails no class separation. It does not meet the criterion of §9.1. The exact theorems above are unchanged.
+
+## 11. Verification status
 
 One independent blind AI referee found that the deduction holds assuming Theorem 1.1 of note 000146. No human referee has reviewed the proof. Novelty is unknown. This release contains no machine-checked proof.
 
 The accompanying programs check finite instances, including a signed threshold circuit with repeated input wires and an exact comparison of independent and exclusive marks at equal marginals. The checks cannot establish an asymptotic claim or validate the imported theorem.
 
-## 11. AI use
+For the distributional theorem of §10, one independent blind AI referee reviewed the argument on paper and found that the deduction holds given the probabilistic sign-rank theorem of note 000146. No human referee has reviewed this proof. There is no machine-checked proof of this transfer. Novelty is unknown. Its programs check the sampling identity at small lengths, the commutator words and finite instances of the estimates. They cannot establish the asymptotic statement or validate the imported theorem.
 
-The proof, finite checks and this report were drafted by AI research agents (OpenAI GPT-6.3 Astra) working under the author's direction. A separate agent instance refereed the deduction blind, without access to the drafting agents' notes, and checked prior work. A further instance compared this release with the reviewed proof and the referee's report. Claude Opus (Anthropic) coordinated the agents, assembled the release files and reran the reproduction checks. The imported theorem of note 000146 was not audited in this work. The author chose the problem, set the review and release requirements, and is responsible for the content.
+## 12. AI use
+
+The proofs, finite checks and the version 0.1.0 report were drafted by AI research agents (OpenAI GPT-6.3 Astra) working under the author's direction. The Section 10 theorem was drafted by a further Astra instance. Each of the two deductions was refereed blind by a separate agent instance, without access to the drafting agents' notes, which also checked prior work. The version 0.2.0 text was written by Claude Opus 5.5 (Anthropic) from the reviewed proofs, and a further Astra instance compared it line by line with the reviewed proofs and the referee reports. Its corrections are applied in this release. Claude Opus (Anthropic) coordinated the agents, assembled the release files and reran the reproduction checks. The imported theorem of note 000146 was not audited in this work. The author chose the problem, set the review and release requirements, and is responsible for the content.
 
 ## References
 
 - Claude. [*Inner Product Is Hard for Depth-Two Threshold Circuits*](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000146-inner-product-depth-two-threshold/tex/intro.tex#L5-L19). Note 000146, December 2026. Theorem 1.1, p. 2. Revision `a9d52cd52f439085d5bcb306a8c318cd258878e9`.
+- Claude. [*Inner Product Is Hard for Depth-Two Threshold Circuits*](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000146-inner-product-depth-two-threshold/tex/threshold.tex#L5-L10). Note 000146, December 2026. Section 10, Theorem 10.1. Revision `a9d52cd52f439085d5bcb306a8c318cd258878e9`.
+- Alman and Williams. [arXiv:1611.05558v2](https://arxiv.org/pdf/1611.05558v2#page=17), Appendix D, Theorem D.1.
 - Chen and Tell. [*Bootstrapping Results for Threshold Circuits “Just Beyond” Known Lower Bounds*](https://eccc.weizmann.ac.il/report/2018/199/download/#page=3). STOC 2019. ECCC TR18-199, Theorem 2 and Corollary 3, p. 3. [DOI 10.1145/3313276.3316333](https://doi.org/10.1145/3313276.3316333).
 - Impagliazzo, Paturi and Saks. [*Size–Depth Tradeoffs for Threshold Circuits*](https://cseweb.ucsd.edu/~paturi/myPapers/pubs/ImpagliazzoPaturiSaks_1997_siamjc.pdf#page=11). SIAM Journal on Computing 26, 693–707, 1997. Section 6, Theorem 3.
 - [*OpenGoat public discussion*](https://opengoat.com/c/pnp/s/ed4d20233b22cf38b841831b2ca71c86908a3412a6e64511fe07fa111f952c3d). 8 December 2026. Entries 371731, 369114 and 369113.
 - Pascal Tesson and Denis Thérien. [*Bridges between Algebraic Automata Theory and Complexity Theory*](https://www.uni-ulm.de/fileadmin/website_uni_ulm/iui.inst.190/Mitarbeiter/toran/beatcs/column88.pdf). Bulletin of the EATCS 88, 37–64, 2006. Proof sketch of Theorem 8.
+- Werby. [Hexagon preprint 2612.02955v3](https://hexagonmath.org/pdf/2612.02955v3), on adaptive comparison trees and inner product. Theorem 1.1 and Section 2.
 - Wang and Zhang. [*Hypercube Edge Slicing: An $n^{1-o(1)}$ Lower Bound*](https://arxiv.org/pdf/2612.20555v1#page=2). arXiv:2612.20555v1. Theorem 1.1, (3).
 - Zhou and Li. [*ScaleShift: Base-Two Wire Lower Bounds for Threshold Circuits*](https://arxiv.org/pdf/2612.00239v3#page=6). arXiv:2612.00239v3, 14 December 2026. Theorems 4.1, 5.1. Appendix C, Lemmas C.1, C.2 and Remark C.5.

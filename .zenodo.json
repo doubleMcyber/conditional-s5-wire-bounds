@@ -1,7 +1,7 @@
 {
   "upload_type": "publication",
   "publication_type": "report",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "cc-by-4.0",
   "title": "Conditional wire lower bounds for S5 words, width-five paths and balanced formulas",
   "creators": [
@@ -10,14 +10,16 @@
       "affiliation": "Stanford University"
     }
   ],
-  "description": "Conditional wire lower bounds for exact computation of S5 word products, width-five layered reachability and complete balanced formula evaluation by real threshold circuits. The deduction assumes Theorem 1.1 of note 000146, Inner Product Is Hard for Depth-Two Threshold Circuits. Includes the proof and finite checks.",
+  "description": "Conditional wire lower bounds for exact computation of S5 word products, width-five layered reachability and complete balanced formula evaluation by real threshold circuits. The deduction assumes Theorem 1.1 of note 000146, Inner Product Is Hard for Depth-Two Threshold Circuits. Version 0.2.0 adds a separately stated distributional theorem: assuming the probabilistic sign-rank theorem (Theorem 10.1) of the same note, threshold circuits of depth at most three that predict whether p(1)<p(2) for the product p of a uniform word of length m over A5 coded as in Section 10.1 with advantage alpha need Omega(m^2 alpha^48/(log^8(2/alpha) log^24 m)) wires. This bound concerns only the uniform distribution and depth at most three, and it entails no class separation. Includes the proofs and finite checks.",
   "keywords": [
     "threshold circuits",
     "wire complexity",
     "inner product",
     "permutation products",
     "width-five reachability",
-    "balanced formula evaluation"
+    "balanced formula evaluation",
+    "probabilistic sign rank",
+    "average-case lower bounds"
   ],
-  "notes": "Preliminary technical report, version 0.1.0. 27 December 2026. SPDX identifiers are CC-BY-4.0 for the text and Apache-2.0 for checks/."
+  "notes": "Preliminary technical report, version 0.2.0. 27 December 2026. Version 0.2.0 adds a separately stated distributional theorem for uniform A5 words at depth at most three in Section 10, assuming Theorem 10.1 of note 000146. SPDX identifiers are CC-BY-4.0 for the text and Apache-2.0 for checks/."
 }

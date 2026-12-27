@@ -6,13 +6,15 @@ Run from the repository root with a POSIX shell and Python 3.9 or newer.
 ./checks/run_all.sh
 ~~~
 
-[The runner](run_all.sh) uses `PYTHON` if set and `python3` otherwise. It runs each program in a fresh isolated interpreter with bytecode output disabled, using only the standard library. No files are downloaded. The two positive runs must exit zero without diagnostics. Each negative run must exit one with a specific assertion. Both positive outputs and the ten final assertion messages must match [expected.txt](expected.txt) byte for byte after the runner labels the rejections. Any mismatch fails the run.
+[The runner](run_all.sh) uses `PYTHON` if set and `python3` otherwise. It runs each program in a fresh isolated interpreter with bytecode output disabled, using only the standard library. No files are downloaded. The four positive runs must exit zero without diagnostics. Each negative run must exit one with a specific assertion. All four positive outputs and the fifteen final assertion messages must match [expected.txt](expected.txt) byte for byte after the runner labels the rejections. Any mismatch fails the run.
 
-To examine an individual witness, run the program directly. The third command below deliberately fails.
+To examine an individual witness, run the program directly. The fifth command below deliberately fails.
 
 ~~~sh
 python3 -I -B checks/replay.py
 python3 -I -B checks/lemmas.py
+python3 -I -B checks/words.py
+python3 -I -B checks/signrank.py
 python3 -I -B checks/replay.py tie
 ~~~
 
@@ -37,6 +39,16 @@ For the integrated example take $H=1$ and the tests $[3x_0-3x_1+2x_2-2x_3+x_4-x_
 
 Both exponent recurrences and the $C=61$ rounding majorant are tested at 129 indices. The comparison runs from depth 3 through 100. In the transcript `comparison` denotes the reference exponent in [(22)](../proofs/PROOF.md#eq-22), `alternate_log` the loss from [(26)](../proofs/PROOF.md#eq-26), and `with_slicing` the [parity calculation](../PRIORART.md#slicing-comparison). Separate rounding tests use synthetic overheads and log coordinates for 338 cases with $D\ge1$ and 262 with $D<1$. They do not estimate the imported constant $c$.
 
+<a id="uniform-a5-words"></a>
+
+## Uniform $A_5$ words
+
+[words.py](words.py) and [signrank.py](signrank.py) were added in version 0.2.0 for the [distributional theorem](../proofs/UNIFORM.md). They use exact integer and rational arithmetic and the conventions of that section: tuples in lexicographic order, a six-bit code read least significant bit first, and products acting rightmost first.
+
+words.py checks the 60 letters, the code round trip and the balance of $F(p)=[p(1)<p(2)]$ under right multiplication by $H$. It checks [Step 2](../proofs/UNIFORM.md#step-2) at $m=1$: the free raw bit 1 agrees with the label on 34 of 60 letters, and the complement of bit 5, which needs one wire, on 44. It checks the [sampling identity](../proofs/UNIFORM.md#eq-A2) exhaustively for $m=1,2$ and on 18 control strings for $m=3$, the averaging of [Step 4](../proofs/UNIFORM.md#step-4) on 99 controls, the commutators $[A,B]=H$ and $[D,B]=A$, and the nested word for $H^Z$ on 21,568 assignments.
+
+signrank.py checks finite instances of Steps 8 to 21: the round count, the rectangle and bias estimates on grids, the [comparison representation](../proofs/UNIFORM.md#step-16) on 1,364 rank pairs, the integer weight bound of [Step 17](../proofs/UNIFORM.md#step-17) for $n=2,3$, the [translation identity](../proofs/UNIFORM.md#eq-A12) on 4,352 quadruples, the size bounds of Step 18 and the parameter chain of Steps 19 and 20 at $K=2$. It does not evaluate the imported constant $c$.
+
 ## Negative controls
 
 | Program | Argument | Error that must be detected |
@@ -51,5 +63,10 @@ Both exponent recurrences and the $C=61$ rounding majorant are tested at 129 ind
 | lemmas.py | `one-mark` | Apply independent product endpoints to exclusive marks. |
 | lemmas.py | `wrong-root` | Replace $-1/2$ by $+1/2$ in the power formula. |
 | lemmas.py | `lose-log` | Replace 12 by 11 in the trial budget. A test gives $\log_2 n_r=508$ where the check requires 522. |
+| words.py | `false-uniform` | Pin the left mask to the identity. At $m=2$ the masks then reach 60 words, not 3,600. |
+| words.py | `wrong-inverse` | Use $B$ in place of $B^{-1}$ in the four-letter inner word. |
+| words.py | `one-letter` | Assert the linear bound at $m=1$, where raw bit 1 as the output scores 34/60 with no wires. |
+| signrank.py | `drop-cross` | Omit the term $a\cdot b$ from the translation sign. |
+| signrank.py | `drop-equal` | Omit the equality term from the comparison representation. |
 
-These checks test finite implications. They do not establish the uniform bounds, certify the imported theorem or sample the distribution of legal inputs. The mathematical argument is in the [proof](../proofs/PROOF.md).
+These checks test finite implications. They do not establish the uniform bounds or the distributional theorem, certify the imported theorem or sample the distribution of legal inputs. The mathematical argument is in the [proof](../proofs/PROOF.md).
